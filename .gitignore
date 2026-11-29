@@ -1,2 +1,6 @@
 docs/site/raw/
 tests/node_modules/
+# the product site's deploy copies these in from docs/
+site/assets/media/intro.mp4
+site/assets/icon-1024.png
+site/assets/og.png

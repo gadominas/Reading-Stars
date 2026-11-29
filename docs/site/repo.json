@@ -21,6 +21,8 @@
     "spanish"
   ],
   "install": {
+    "repo": "gadominas/Reading-Stars",
+    "branch": "main",
     "kept": "Players, tokens, budgets and the PIN are kept.",
     "firstRun": "Open it, add a player, then open 🔒 Parents to create the 4-digit parent PIN."
   }

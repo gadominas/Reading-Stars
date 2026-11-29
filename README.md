@@ -21,38 +21,27 @@ Add your kids. Let them read and match. Swap tokens for pocket money.
 </div>
 <!-- header:end -->
 
+> [!NOTE]
+> Screenshots are rendered from the app's real interface with invented sample data. The players (Ema, Jonas, Ona, Leo), their money and the parent PIN are made up. They come from an emulator, so emoji and the rounded font look slightly different from an iPhone. The photos under [Tested at home](#tested-at-home) are real; kids' names are blurred in the photos. The video is recorded from the real script in the Scriptable emulator, not on a phone, with the same invented players and seeded rounds, so every recording is the same.
+
+> [!IMPORTANT]
+> **Money and kids.** Tokens turn into money only when a parent pays out from a budget the kids never see; the app keeps the numbers, the parent hands over the money or treat. See [Disclaimer](#disclaimer).
+
+## See it in action
+
+<p align="center">
+  <a href="docs/media/intro.mp4"><img src="docs/media/intro-card.webp" width="31%" alt="Reading Stars in action: a child reads the word and taps the right picture twice, a wrong tap costs a token, then the leaderboard"></a>
+</p>
+<p align="center"><a href="docs/media/intro.mp4"><b>▶ Watch the full intro</b></a> (0:25)</p>
+<p align="center">Or take the tour, with a round you can play yourself, on the <a href="https://gadominas.github.io/Reading-Stars/"><b>Reading Stars site</b></a>.</p>
+
+## Screenshots
+
 <p align="center">
   <img src="docs/screenshots/01-home.png" width="31%" alt="Home screen: four player cards with avatars, levels, tokens, stars and what the tokens are worth, under the language switch.">
   <img src="docs/screenshots/02-beginner-round.png" width="31%" alt="Beginner round: the word Pen-guin in coloured syllables under three pictures that all start with P, with the wallet showing 23 tokens = €1.15.">
   <img src="docs/screenshots/03-parent-zone.png" width="31%" alt="Parent zone: Ema's tokens, stars and payouts, her token value of €0.05, a hidden budget of €9.00 and the Top up, Pay out and Edit buttons.">
 </p>
-
-> [!NOTE]
-> Screenshots are rendered from the app's real interface with invented sample data. The players (Ema, Jonas, Ona, Leo), their money and the parent PIN are made up. They come from an emulator, so emoji and the rounded font look slightly different from an iPhone. The photos under [Tested at home](#tested-at-home) are real; kids' names are blurred in the photos.
-
-> [!IMPORTANT]
-> **Money and kids.** Tokens turn into money only when a parent pays out from a budget the kids never see; the app keeps the numbers, the parent hands over the money or treat. See [Disclaimer](#disclaimer).
-
-## Highlights
-
-- **Read the word, tap the picture.** One big word split into coloured syllables (**Na-mas**, **Kar-vė**, **He-li-cop-ter**), with pictures above it that all start with the same letter, so the kid has to read the whole word.
-- **Two levels.** 🐣 Beginner (ages 4–6, 1–2 syllables, 3 pictures) and 🦉 Expert (ages 9–11, 3–6 syllables, 5 pictures); word length and pictures per round are adjustable in Settings › Rounds.
-- **Tokens for first tries.** A correct first try earns +1 🪙 with confetti and a cheer; each wrong tap costs −1 🪙 (never below 0). The big wallet counts up or down as it happens.
-- **🎉 Pictures that act out their word.** After every right answer the picture jumps out of its tile: cars drive off, birds fly away, fish swim, food gets eaten, animals hop, flowers bloom, everything else dances or spins, each with a speech bubble (*Vroom vroom!*, *Nom nom!*, *Boing!*).
-- **👀 A little reading coach.** One short sentence under the word while playing: *Read the whole word first 👀* after a hasty wrong tap, *Read slowly: Na – mas* after two, *All start with N. Read to the end!*, and cheers like *3 in a row! 🔥* or *Great comeback! 💪*.
-- **🎁 Stickers to collect.** Every 5 words right on the first try earn a new sticker. Each kid's stickers are always on a shelf at the bottom of the game, and a tap opens their album: 60 stickers, the missing ones as dark shapes to guess. A full album starts again with shiny gold ones. When every sticker is gold, the kid wins a **🏆 trophy** with a big celebration, and a new album starts; trophies stay on the shelf, in the album and on the home card. Tap a sticker and it says hello: *Labas, Gediminai! Kva kva!*
-- **Real pocket money, set per kid.** Each kid has their own token value and a hidden budget. When the budget can't cover the tokens, the kid is asked to get a top-up, and nothing earned is lost.
-- **Parent zone behind a PIN.** Top up budgets, pay out tokens, edit or delete players and see every payout and top-up with its date.
-- **Leaderboard.** All-time stars with a podium for the top three. Payouts never lower it.
-- **📷 Words from your books.** Photograph a page and AI suggests the words a child can recognise in a picture, ready to play: dictionary form, syllables and an emoji. You review them first.
-- **🧠 Learns what to practise.** Smart word order brings hard words back more often and mastered ones rarely (no AI). An optional ✦ AI coach picks the next words for each kid and gives you a short tip.
-- **🔊 Hear the word.** Per kid: after answering (the default, right after the success sound), when the word appears, or off, with a replay button. Any iPhone voice, or an ✦ OpenAI voice that also reads Lithuanian.
-- **Three languages.** Lithuanian 🇱🇹, English 🇬🇧 and Spanish 🇪🇸, with about 190–200 picture words in each.
-- **Home Screen widget.** The top reader and everyone's stars and tokens, or one player's tokens. Never money, budgets or the PIN.
-- **Launch screen, Settings and updates** shared with the other apps: six colour palettes and three layouts, and new versions offered in the game.
-
-## Screenshots
-
 <p align="center">
   <img src="docs/screenshots/04-correct.png" width="31%" alt="Correct first try: confetti, the Awesome! banner and a +1 coin leaving the glowing cupcake picture for the wallet.">
   <img src="docs/screenshots/05-wrong.png" width="31%" alt="Expert round for Straw-ber-ry with five S pictures: the sailboat is greyed out after a wrong tap, the wallet drops to 37 tokens and Oops! −1 Try again shows.">
@@ -113,6 +102,24 @@ These are photos from the first evenings of play.
 
 - **Ma-ri-qui-ta, Expert, Spanish.** Mariposa, maíz, mariquita, motocicleta, martillo: the ladybug glows gold as the correct answer. A streak of 🔥 6 first-try answers, worth 0,30 € so far.
 - **Cir-kas, Beginner, Lithuanian.** Three C-words: cilindras, citrina, cirkas. The lemon was tapped by mistake and greyed out. This was an earlier build with a small token badge; the big wallet came after this first test.
+
+## Highlights
+
+- **Read the word, tap the picture.** One big word split into coloured syllables (**Na-mas**, **Kar-vė**, **He-li-cop-ter**), with pictures above it that all start with the same letter, so the kid has to read the whole word.
+- **Two levels.** 🐣 Beginner (ages 4–6, 1–2 syllables, 3 pictures) and 🦉 Expert (ages 9–11, 3–6 syllables, 5 pictures); word length and pictures per round are adjustable in Settings › Rounds.
+- **Tokens for first tries.** A correct first try earns +1 🪙 with confetti and a cheer; each wrong tap costs −1 🪙 (never below 0). The big wallet counts up or down as it happens.
+- **🎉 Pictures that act out their word.** After every right answer the picture jumps out of its tile: cars drive off, birds fly away, fish swim, food gets eaten, animals hop, flowers bloom, everything else dances or spins, each with a speech bubble (*Vroom vroom!*, *Nom nom!*, *Boing!*).
+- **👀 A little reading coach.** One short sentence under the word while playing: *Read the whole word first 👀* after a hasty wrong tap, *Read slowly: Na – mas* after two, *All start with N. Read to the end!*, and cheers like *3 in a row! 🔥* or *Great comeback! 💪*.
+- **🎁 Stickers to collect.** Every 5 words right on the first try earn a new sticker. Each kid's stickers are always on a shelf at the bottom of the game, and a tap opens their album: 60 stickers, the missing ones as dark shapes to guess. A full album starts again with shiny gold ones. When every sticker is gold, the kid wins a **🏆 trophy** with a big celebration, and a new album starts; trophies stay on the shelf, in the album and on the home card. Tap a sticker and it says hello: *Labas, Gediminai! Kva kva!*
+- **Real pocket money, set per kid.** Each kid has their own token value and a hidden budget. When the budget can't cover the tokens, the kid is asked to get a top-up, and nothing earned is lost.
+- **Parent zone behind a PIN.** Top up budgets, pay out tokens, edit or delete players and see every payout and top-up with its date.
+- **Leaderboard.** All-time stars with a podium for the top three. Payouts never lower it.
+- **📷 Words from your books.** Photograph a page and AI suggests the words a child can recognise in a picture, ready to play: dictionary form, syllables and an emoji. You review them first.
+- **🧠 Learns what to practise.** Smart word order brings hard words back more often and mastered ones rarely (no AI). An optional ✦ AI coach picks the next words for each kid and gives you a short tip.
+- **🔊 Hear the word.** Per kid: after answering (the default, right after the success sound), when the word appears, or off, with a replay button. Any iPhone voice, or an ✦ OpenAI voice that also reads Lithuanian.
+- **Three languages.** Lithuanian 🇱🇹, English 🇬🇧 and Spanish 🇪🇸, with about 190–200 picture words in each.
+- **Home Screen widget.** The top reader and everyone's stars and tokens, or one player's tokens. Never money, budgets or the PIN.
+- **Launch screen, Settings and updates** shared with the other apps: six colour palettes and three layouts, and new versions offered in the game.
 
 ## Install
 

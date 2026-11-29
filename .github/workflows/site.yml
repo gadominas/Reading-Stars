@@ -1,0 +1,35 @@
+# Copy to .github/workflows/site.yml. Deploys the product site (site/) to GitHub Pages (repo-site/PRODUCT-SITE.md › 5).
+name: Site
+on:
+  push:
+    branches: [main, master]   # whichever is the repository's branch (Dienynas+ is on master)
+    paths: ['site/**', 'docs/media/intro.mp4', 'docs/icon-1024.png', 'docs/banner.png', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bring in the video, icon and link preview from docs/
+        run: |
+          mkdir -p site/assets/media
+          cp docs/media/intro.mp4 site/assets/media/intro.mp4
+          cp docs/icon-1024.png site/assets/icon-1024.png
+          cp docs/banner.png site/assets/og.png
+          rm -f site/README.md site/make-assets.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

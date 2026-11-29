@@ -53,7 +53,7 @@ function kids() {
 }
 
 const data = (lang) => ({ version: 1, lang: lang || 'en', pinHash: hashPin(PIN), kids: kids() });
-const settings = (over) => Object.assign({ theme: 'ink', density: 'comfortable', font: 'sans', textSize: 1, wordCase: 'cap', sound: true, currency: 'EUR', checkUpdates: true, cfg: {} }, over || {});
+const settings = (over) => Object.assign({ theme: 'ink', density: 'comfortable', font: 'sans', textSize: 1, wordCase: 'cap', sound: true, currency: 'EUR', checkUpdates: true, cfg: {}, usageAsked: true }, over || {})   // usageAsked: the parent zone's one-time question, already answered;
 
 // What the widget reads: the app's own snapshot (names, avatars, points, tokens; never money).
 const widgetSnap = () => ({ lang: 'en', kids: kids().map((k) => ({ name: k.name, avatar: k.avatar, points: k.total, tokens: k.tokens })), at: NOW - 25 * 60e3 });
