@@ -3,7 +3,7 @@ name: Site
 on:
   push:
     branches: [main, master]   # whichever is the repository's branch (Dienynas+ is on master)
-    paths: ['site/**', 'docs/media/intro.mp4', 'docs/icon-1024.png', 'docs/banner.png', '.github/workflows/site.yml']
+    paths: ['site/**', 'docs/media/intro.mp4', 'docs/media/promo.mp4', 'docs/icon-1024.png', 'docs/banner.png', '.github/workflows/site.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p site/assets/media
           cp docs/media/intro.mp4 site/assets/media/intro.mp4
+          if [ -f docs/media/promo.mp4 ]; then cp docs/media/promo.mp4 site/assets/media/promo.mp4; fi
           cp docs/icon-1024.png site/assets/icon-1024.png
           cp docs/banner.png site/assets/og.png
           rm -f site/README.md site/make-assets.py

@@ -231,6 +231,20 @@ h2{font-weight:800;letter-spacing:-.015em}
 .rs-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.game,.board,.pics span,.cheer,.oops,.rs-steps li,.rs-go{transition:none}}
 @media (max-width:420px){.rs{padding:18px 16px 14px}.word{font-size:38px}.rs-foot{flex-direction:column;gap:2px}}
+/* ── film: the one-minute promo (PROMO.md), shared ── */
+.promo{padding:clamp(64px,9vw,120px) 0 clamp(24px,4vw,48px)}
+.promo-head{max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
+.promo-head .lead{margin-top:18px}
+.promo-frame{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:var(--ground);box-shadow:0 30px 80px rgba(21,24,29,.18)}
+.promo-frame video{width:100%;height:100%;object-fit:cover}
+.promo-play{position:absolute;left:50%;bottom:clamp(16px,4%,36px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:14px 24px 14px 16px;background:var(--accent);color:var(--accent-ink);font:600 17px/1 var(--body);cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.promo-play:hover{background:var(--accent-hover)}
+.promo-play svg{width:30px;height:30px}
+.promo-play small{font-weight:500;opacity:.75}
+.promo-play[hidden]{display:none}
+.promo .note{color:var(--mute);font-size:14px;margin-top:14px}
+@media (max-width:560px){.promo-frame{overflow:visible;margin-bottom:72px}.promo-frame video{border-radius:inherit}.promo-play{top:calc(100% + 14px);bottom:auto;left:0;transform:none;padding:12px 20px 12px 12px;font-size:16px;box-shadow:none}.promo-play svg{width:26px;height:26px}}
+/* ── /film ── */
 </style>
 </head>
 <body>
@@ -239,6 +253,7 @@ h2{font-weight:800;letter-spacing:-.015em}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Reading Stars home"><img src="assets/icon-1024.png" alt="" width="34" height="34"><span>Reading <b>Stars</b></span></a>
     <nav aria-label="Main">
+      <a href="#promo">Film</a>
       <a href="#video">Watch</a>
       <a href="#story">A family week</a>
       <a href="#screens">Screens</a>
@@ -290,6 +305,20 @@ h2{font-weight:800;letter-spacing:-.015em}
     </div>
   </div>
 </section>
+
+<!-- Film: the one-minute promo (repo-site PROMO.md): a story told with the app's real screens, narrated, with captions -->
+<section class="promo" id="promo">
+  <div class="wrap">
+    <div class="promo-head"><h2>Daiva's kids read for their pocket money</h2><p class="lead">She wants her four kids reading every day and earning their pocket money for it, without nagging them or keeping score. Watch Reading Stars make it a game and keep the score.</p></div>
+    <div class="promo-frame">
+      <video id="promo-vid" src="assets/media/promo.mp4" poster="assets/media/promo-poster.jpg" controls playsinline preload="none" aria-label="Ema reads a word and taps the right picture for a token, Jonas taps too fast and loses one, the leaderboard, then their mum Daiva opens the parent zone with her PIN and pays Ema out from the budget">
+        <track kind="captions" src="assets/media/promo.vtt" srclang="en" label="English">
+      </video>
+      <button class="promo-play" id="promo-play" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor" opacity=".14"/><path d="M12.5 9.5v13l10.5-6.5z" fill="currentColor"/></svg>Play the film <small>1:02 · with sound</small></button>
+    </div>
+    <p class="note">Reading Stars' real screens, recorded in the Scriptable emulator with invented players, money and PIN, and seeded rounds. The voice is synthetic. The app only keeps the numbers: it never moves real money. Not affiliated with Scriptable or Apple.</p>
+  </div>
+</section><!-- /film -->
 
 <!-- Video: the intro (repo-site VIDEO.md) in a phone frame, plays muted when in view; chapters seek and follow along -->
 <section class="film" id="video">
@@ -481,6 +510,18 @@ await eval("(async () => {" + code + "\n})()");</div></div></li>
   new IntersectionObserver(function (es) { if (es[0].isIntersecting && !rseen) { rseen = true; rstart(); } }, { threshold: .4 }).observe(rs);
   rshow(0);
 
+  // ── film: the promo plays with sound, by a tap only; captions follow the browser's choice ──
+  (function () {
+    var v = document.getElementById('promo-vid'), b = document.getElementById('promo-play');
+    if (!v || !b) return;
+    v.removeAttribute('controls');
+    function go() { b.hidden = true; v.setAttribute('controls', ''); }
+    b.addEventListener('click', function () { go(); v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    v.addEventListener('play', go);
+    var intro = document.getElementById('vid');
+    v.addEventListener('play', function () { if (intro && !intro.paused) intro.pause(); });
+  })();
+  // ── /film ──
   // ── video: plays muted when in view; chapters seek and follow along ──
   var vid = $('#vid'), chs = [].slice.call(document.querySelectorAll('#chapters button'));
   if (vid) {
