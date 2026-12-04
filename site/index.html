@@ -236,14 +236,20 @@ h2{font-weight:800;letter-spacing:-.015em}
 .promo-head{max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
 .promo-head .lead{margin-top:18px}
 .promo-frame{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:var(--ground);box-shadow:0 30px 80px rgba(21,24,29,.18)}
-.promo-frame video{width:100%;height:100%;object-fit:cover}
-.promo-play{position:absolute;left:50%;bottom:clamp(16px,4%,36px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:14px 24px 14px 16px;background:var(--accent);color:var(--accent-ink);font:600 17px/1 var(--body);cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.promo-play:hover{background:var(--accent-hover)}
-.promo-play svg{width:30px;height:30px}
-.promo-play small{font-weight:500;opacity:.75}
+.promo-frame video{display:block;width:100%;height:100%;object-fit:cover}
+/* the cover (promo-poster.jpg) draws the play disc and the call to action; the whole frame is the button, and a ring pulses on the disc (promo.js CTA_AT) */
+.promo-play{position:absolute;inset:0;width:100%;border:0;padding:0;margin:0;background:none;border-radius:inherit;cursor:pointer;color:var(--accent-ink);font:600 17px/1 var(--body)}
+.promo-play>svg,.promo-play>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.promo-play::before{content:"";position:absolute;left:11.2%;top:80.09%;width:7.81%;aspect-ratio:1;border-radius:50%;border:3px solid var(--accent);transform:translate(-50%,-50%);opacity:0;animation:promo-ring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.promo-play::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;transition:opacity .2s}
+.promo-play:hover::after{opacity:.04}
+.promo-play:hover::before{animation-duration:1.4s}
+.promo-play:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .promo-play[hidden]{display:none}
+@keyframes promo-ring{0%{transform:translate(-50%,-50%) scale(1);opacity:.8}75%,100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.promo-play::before{animation:none}}
 .promo .note{color:var(--mute);font-size:14px;margin-top:14px}
-@media (max-width:560px){.promo-frame{overflow:visible;margin-bottom:72px}.promo-frame video{border-radius:inherit}.promo-play{top:calc(100% + 14px);bottom:auto;left:0;transform:none;padding:12px 20px 12px 12px;font-size:16px;box-shadow:none}.promo-play svg{width:26px;height:26px}}
+@media (max-width:560px){.promo-frame{overflow:visible;margin-bottom:72px}.promo-frame video{border-radius:inherit}.promo-play{inset:auto;top:calc(100% + 14px);left:0;width:auto;display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:12px 20px 12px 12px;background:var(--accent);font-size:16px}.promo-play>svg,.promo-play>span{position:static;width:auto;height:auto;overflow:visible;clip:auto}.promo-play>svg{width:26px;height:26px}.promo-play small{font-weight:500;opacity:.75}.promo-play::before,.promo-play::after{display:none}}
 /* ── /film ── */
 </style>
 </head>
@@ -314,7 +320,7 @@ h2{font-weight:800;letter-spacing:-.015em}
       <video id="promo-vid" src="assets/media/promo.mp4" poster="assets/media/promo-poster.jpg" controls playsinline preload="none" aria-label="Ema reads a word and taps the right picture for a token, Jonas taps too fast and loses one, the leaderboard, then their mum Daiva opens the parent zone with her PIN and pays Ema out from the budget">
         <track kind="captions" src="assets/media/promo.vtt" srclang="en" label="English">
       </video>
-      <button class="promo-play" id="promo-play" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor" opacity=".14"/><path d="M12.5 9.5v13l10.5-6.5z" fill="currentColor"/></svg>Play the film <small>1:02 · with sound</small></button>
+      <button class="promo-play" id="promo-play" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor" opacity=".14"/><path d="M12.5 9.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Watch Daiva's story <small>1:02 · with sound</small></span></button>
     </div>
     <p class="note">Reading Stars' real screens, recorded in the Scriptable emulator with invented players, money and PIN, and seeded rounds. The voice is synthetic. The app only keeps the numbers: it never moves real money. Not affiliated with Scriptable or Apple.</p>
   </div>
@@ -510,13 +516,16 @@ await eval("(async () => {" + code + "\n})()");</div></div></li>
   new IntersectionObserver(function (es) { if (es[0].isIntersecting && !rseen) { rseen = true; rstart(); } }, { threshold: .4 }).observe(rs);
   rshow(0);
 
-  // ── film: the promo plays with sound, by a tap only; captions follow the browser's choice ──
+  // ── film: the promo plays with sound, by a tap only (the button, or the cover itself); captions follow the browser's choice ──
   (function () {
     var v = document.getElementById('promo-vid'), b = document.getElementById('promo-play');
     if (!v || !b) return;
     v.removeAttribute('controls');
-    function go() { b.hidden = true; v.setAttribute('controls', ''); }
-    b.addEventListener('click', function () { go(); v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    var on = false;
+    function go() { if (on) return; on = true; b.hidden = true; v.setAttribute('controls', ''); }
+    function play() { go(); v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    b.addEventListener('click', play);
+    v.addEventListener('click', function () { if (!on) play(); });
     v.addEventListener('play', go);
     var intro = document.getElementById('vid');
     v.addEventListener('play', function () { if (intro && !intro.paused) intro.pause(); });
