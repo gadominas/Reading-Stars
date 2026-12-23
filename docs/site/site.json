@@ -1,1 +1,18 @@
-{ "url": "https://gadominas.github.io/Reading-Stars/", "story": ["01-home", "02-beginner-round", "04-correct", "05-wrong", "03-parent-zone", "08-payout"], "poster": 7 }
+{
+  "url": "https://gadominas.github.io/Reading-Stars/",
+  "story": [
+    "01-home",
+    "02-beginner-round",
+    "04-correct",
+    "05-wrong",
+    "03-parent-zone",
+    "08-payout"
+  ],
+  "poster": 7,
+  "builtFor": {
+    "screens": "1.19.0",
+    "video": "1.19.0",
+    "film": "1.19.0",
+    "page": "1.19.0"
+  }
+}
